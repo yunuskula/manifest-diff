@@ -1,0 +1,24 @@
+name: Verify reconciliation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: node scripts/verify.js --output ci-evidence.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: result-${{ matrix.os }}-node${{ matrix.node }}
+          path: ci-evidence.json

@@ -1,0 +1,204 @@
+{
+  "utc": "2026-12-04T21:16:59.435Z",
+  "node": "v24.20.0",
+  "system": "win32",
+  "release": "10.0.26300",
+  "architecture": "x64",
+  "logicalCpus": 20,
+  "mutation": {
+    "mutation": "ignore digest when byte counts match",
+    "detected": true
+  },
+  "workloads": [
+    {
+      "keys": 10000,
+      "counts": {
+        "equal": 9060,
+        "missing": 316,
+        "extra": 213,
+        "changed": 411
+      },
+      "samples": [
+        {
+          "repeat": 1,
+          "mode": "stream",
+          "seconds": 0.30954020000000004,
+          "peakRssKiB": 50728,
+          "counts": {
+            "equal": 9060,
+            "missing": 316,
+            "extra": 213,
+            "changed": 411
+          },
+          "reportSha256": "531b8be3cbfc78e3db4f8299f2ea565427fe54ba8fe4ad6c0486ff499e373dca",
+          "reportBytes": 181033
+        },
+        {
+          "repeat": 1,
+          "mode": "reference",
+          "seconds": 0.11505989999999998,
+          "peakRssKiB": 61908,
+          "counts": {
+            "equal": 9060,
+            "missing": 316,
+            "extra": 213,
+            "changed": 411
+          },
+          "reportSha256": "531b8be3cbfc78e3db4f8299f2ea565427fe54ba8fe4ad6c0486ff499e373dca",
+          "reportBytes": 181033
+        },
+        {
+          "repeat": 2,
+          "mode": "reference",
+          "seconds": 0.09349070000000001,
+          "peakRssKiB": 61820,
+          "counts": {
+            "equal": 9060,
+            "missing": 316,
+            "extra": 213,
+            "changed": 411
+          },
+          "reportSha256": "531b8be3cbfc78e3db4f8299f2ea565427fe54ba8fe4ad6c0486ff499e373dca",
+          "reportBytes": 181033
+        },
+        {
+          "repeat": 2,
+          "mode": "stream",
+          "seconds": 0.2560233,
+          "peakRssKiB": 50608,
+          "counts": {
+            "equal": 9060,
+            "missing": 316,
+            "extra": 213,
+            "changed": 411
+          },
+          "reportSha256": "531b8be3cbfc78e3db4f8299f2ea565427fe54ba8fe4ad6c0486ff499e373dca",
+          "reportBytes": 181033
+        },
+        {
+          "repeat": 3,
+          "mode": "stream",
+          "seconds": 0.27936829999999996,
+          "peakRssKiB": 50856,
+          "counts": {
+            "equal": 9060,
+            "missing": 316,
+            "extra": 213,
+            "changed": 411
+          },
+          "reportSha256": "531b8be3cbfc78e3db4f8299f2ea565427fe54ba8fe4ad6c0486ff499e373dca",
+          "reportBytes": 181033
+        },
+        {
+          "repeat": 3,
+          "mode": "reference",
+          "seconds": 0.13170949999999998,
+          "peakRssKiB": 61500,
+          "counts": {
+            "equal": 9060,
+            "missing": 316,
+            "extra": 213,
+            "changed": 411
+          },
+          "reportSha256": "531b8be3cbfc78e3db4f8299f2ea565427fe54ba8fe4ad6c0486ff499e373dca",
+          "reportBytes": 181033
+        }
+      ]
+    },
+    {
+      "keys": 150000,
+      "counts": {
+        "equal": 135895,
+        "missing": 4736,
+        "extra": 3192,
+        "changed": 6177
+      },
+      "samples": [
+        {
+          "repeat": 1,
+          "mode": "stream",
+          "seconds": 2.5331814,
+          "peakRssKiB": 67596,
+          "counts": {
+            "equal": 135895,
+            "missing": 4736,
+            "extra": 3192,
+            "changed": 6177
+          },
+          "reportSha256": "ae27931819a693a1f444220be3bfd7c3f6e35f6303768883fa15b4121fbe9b39",
+          "reportBytes": 2736154
+        },
+        {
+          "repeat": 1,
+          "mode": "reference",
+          "seconds": 1.0421435000000001,
+          "peakRssKiB": 272332,
+          "counts": {
+            "equal": 135895,
+            "missing": 4736,
+            "extra": 3192,
+            "changed": 6177
+          },
+          "reportSha256": "ae27931819a693a1f444220be3bfd7c3f6e35f6303768883fa15b4121fbe9b39",
+          "reportBytes": 2736154
+        },
+        {
+          "repeat": 2,
+          "mode": "reference",
+          "seconds": 1.0398914,
+          "peakRssKiB": 273032,
+          "counts": {
+            "equal": 135895,
+            "missing": 4736,
+            "extra": 3192,
+            "changed": 6177
+          },
+          "reportSha256": "ae27931819a693a1f444220be3bfd7c3f6e35f6303768883fa15b4121fbe9b39",
+          "reportBytes": 2736154
+        },
+        {
+          "repeat": 2,
+          "mode": "stream",
+          "seconds": 2.2785409,
+          "peakRssKiB": 67212,
+          "counts": {
+            "equal": 135895,
+            "missing": 4736,
+            "extra": 3192,
+            "changed": 6177
+          },
+          "reportSha256": "ae27931819a693a1f444220be3bfd7c3f6e35f6303768883fa15b4121fbe9b39",
+          "reportBytes": 2736154
+        },
+        {
+          "repeat": 3,
+          "mode": "stream",
+          "seconds": 2.2486546000000005,
+          "peakRssKiB": 66932,
+          "counts": {
+            "equal": 135895,
+            "missing": 4736,
+            "extra": 3192,
+            "changed": 6177
+          },
+          "reportSha256": "ae27931819a693a1f444220be3bfd7c3f6e35f6303768883fa15b4121fbe9b39",
+          "reportBytes": 2736154
+        },
+        {
+          "repeat": 3,
+          "mode": "reference",
+          "seconds": 1.1020613000000001,
+          "peakRssKiB": 271328,
+          "counts": {
+            "equal": 135895,
+            "missing": 4736,
+            "extra": 3192,
+            "changed": 6177
+          },
+          "reportSha256": "ae27931819a693a1f444220be3bfd7c3f6e35f6303768883fa15b4121fbe9b39",
+          "reportBytes": 2736154
+        }
+      ]
+    }
+  ]
+}

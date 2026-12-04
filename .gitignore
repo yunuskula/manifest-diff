@@ -1,0 +1,4 @@
+node_modules/
+ci-evidence.json
+repeat.json
+report.jsonl
