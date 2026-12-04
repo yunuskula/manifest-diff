@@ -2,6 +2,7 @@
   "name": "manifest-diff",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Streaming reconciliation of two immutable object inventory snapshots",
   "type": "module",
   "engines": {

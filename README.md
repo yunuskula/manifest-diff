@@ -55,3 +55,5 @@ The second command repeats the measured workload. CI runs the compact verificati
 ## Development
 
 OpenAI Codex implemented the CLI, tests and benchmark for the owner's software engineering portfolio. The examples and measurement inputs are synthetic. The repository records the measurements produced by the harness.
+
+See the [architecture decisions](docs/architecture.md). Licensed under the [MIT License](LICENSE).
