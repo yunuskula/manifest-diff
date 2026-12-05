@@ -1,5 +1,7 @@
 # Manifest Diff
 
+[![CI](https://github.com/yunuskula/manifest-diff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yunuskula/manifest-diff/actions/workflows/ci.yml)
+
 Compare two immutable object inventories and produce an audit report. A backup operator can see which keys were lost, which appeared only in the replica, and which have a different size or digest. Each summary includes the SHA-256 of the exact input bytes. The CLI needs Node.js 22 or later and has no package dependencies.
 
 ## Run the example
@@ -36,6 +38,13 @@ The merge holds one current record from each input, bounded input buffers and a 
 Output is staged beside the requested destination. After both scans finish, the CLI flushes the file, closes it and creates a hard link at the destination. Creating that link is atomic and fails if another process already published there. A reader opening the final path can only see a complete report. A killed process may leave a temporary file named `.<report>.<uuid>.tmp`. After confirming that its process has exited, the operator can remove that temporary link. A completed report keeps its own link. A retry may choose a new filename or inspect the existing report's input hashes.
 
 ## Measurements
+
+| Guarantee | Implementation and verification |
+| --- | --- |
+| One-pass validated merge with exact sizes and UTF-8 key order | [Input reader](src/inventory.js) · [Merge](src/compare.js) · [Byte order and independent oracle tests](test/compare.test.js) |
+| Invalid or changed inputs never publish a partial report | [Publication path](src/compare.js) · [Late-input and snapshot tests](test/compare.test.js#L59) |
+| Concurrent publication leaves one complete report, and process death preserves the commit boundary | [Concurrent publication test](test/compare.test.js#L102) · [Process termination tests](test/publication.test.js) |
+| Streaming and reference implementations emitted identical reports in each measured pair | [Measurement harness](scripts/verify.js) · [Raw timings, RSS and SHA-256 results](results/local.json) |
 
 At 150,000 distinct keys, median peak RSS was 65.6 MiB for the streaming merge and 265.9 MiB for the in-memory reference.
 
