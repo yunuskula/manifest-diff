@@ -1,4 +1,7 @@
 node_modules/
+dist/
 ci-evidence.json
+ci-typescript.json
 repeat.json
+typescript-repeat.json
 report.jsonl

@@ -2,10 +2,14 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, open, link, unlink } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
-import { compare } from '../src/compare.js';
 
 const [mode, source, replica, output] = process.argv.slice(2);
+if (!['stream', 'typescript', 'reference'].includes(mode)) throw new Error('Unknown sample mode');
+const compare = mode === 'reference'
+  ? undefined
+  : (await import(mode === 'stream' ? '../src/compare.js' : '../dist/compare.js')).compare;
 const start = performance.now();
+const cpuStart = process.cpuUsage();
 async function indexed(file) {
   const raw = await readFile(file);
   const map = new Map();
@@ -49,11 +53,14 @@ async function reference() {
   await unlink(temp);
   return summary;
 }
-const summary = mode === 'stream' ? await compare({ source, replica, output }) : await reference();
+const summary = compare ? await compare({ source, replica, output }) : await reference();
+const seconds = (performance.now() - start) / 1000;
+const cpu = process.cpuUsage(cpuStart);
 console.log(
   JSON.stringify({
     mode,
-    seconds: (performance.now() - start) / 1000,
+    seconds,
+    cpuSeconds: (cpu.user + cpu.system) / 1e6,
     peakRssKiB: process.resourceUsage().maxRSS,
     counts: summary.counts,
   }),

@@ -18,7 +18,15 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: node scripts/verify.js --output ci-evidence.json
+      - run: npm ci --ignore-scripts
+      - name: Strict type checking and build
+        run: npm run build
+      - run: node --test test/typescript.test.js
+      - run: node scripts/benchmark-typescript.js --compact --output ci-typescript.json
       - uses: actions/upload-artifact@v7
         with:
           name: result-${{ matrix.os }}-node${{ matrix.node }}
-          path: ci-evidence.json
+          path: |
+            ci-evidence.json
+            ci-typescript.json
+          if-no-files-found: error
