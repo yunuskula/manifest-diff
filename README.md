@@ -12,6 +12,16 @@ node cli.js examples/source.jsonl examples/replica.jsonl report.jsonl
 
 The example has four distinct keys. One is equal, one is missing, one is extra and one changed its digest without changing its size. The command writes three difference records followed by a summary. It prints the same summary to stdout and exits with code 3. The destination must be a new filename.
 
+The strict TypeScript implementation offers the same CLI contract and report format. Build it with the locked development dependencies, then run the generated JavaScript on Node.js.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+node dist/cli.js examples/source.jsonl examples/replica.jsonl typed-report.jsonl
+```
+
+Run `npm test` to compare report bytes and CLI responses and exercise publication under process termination. [TypeScript design and benchmark](docs/typescript.md)
+
 | Exit | Meaning |
 | --- | --- |
 | 0 | Comparison succeeded and the inventories match. |

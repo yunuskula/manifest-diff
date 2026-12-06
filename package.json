@@ -9,7 +9,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.js",
+    "benchmark:typescript": "npm run build && node scripts/benchmark-typescript.js",
     "verify": "node scripts/verify.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
   }
 }
