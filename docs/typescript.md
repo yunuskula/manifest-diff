@@ -1,6 +1,6 @@
 # Strict TypeScript implementation
 
-`node cli.js` runs the JavaScript reference and `node dist/cli.js` runs the compiled TypeScript implementation. Both take the same arguments. The TypeScript source lives in [typescript/](../typescript), with independent parsing and merge code. Both executables use Node's standard library at runtime. The npm lockfile pins the compiler and Node 22 declarations as development dependencies.
+`node cli.js` runs the JavaScript streaming implementation and `node dist/cli.js` runs the compiled TypeScript implementation. Both take the same arguments. The TypeScript source lives in [typescript/](../typescript), with separate parsing and merge code. Both executables use Node's standard library at runtime. The npm lockfile pins the compiler and Node 22 declarations as development dependencies. The in-memory Map oracle is a third implementation used to check the JavaScript stream. [Original harness](../scripts/verify.js)
 
 ## Type and data boundaries
 
